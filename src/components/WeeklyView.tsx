@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { flushSync } from 'react-dom';
-import { ChevronLeft, ChevronRight, CalendarDays, RotateCcw, Clock } from 'lucide-react';
+import { ChevronLeft, ChevronRight, RotateCcw, Clock } from 'lucide-react';
 import { READING_PLAN, ReadingDay, ReadingPassage, ReadingWeek, TOTAL_WEEKS } from '../data/readingPlan';
 import { MissedDayItem, WeekNote } from '../hooks/useReadingProgress';
 import { WeekCard } from './WeekCard';
@@ -401,56 +401,17 @@ export const WeeklyView: React.FC<WeeklyViewProps> = ({
   const isNotCurrentWeek = selectedWeek !== currentWeek;
 
   return (
-    <div className="space-y-3">
-      {/* Compact Week Navigation Strip */}
-      <div className="flex items-center justify-between gap-2 bg-card rounded-xl border border-line px-1.5 py-1.5 shadow-[0_1px_6px_rgba(18,95,137,0.05)]">
-        <button
-          type="button"
-          onClick={() => canPrev && animateToWeek(selectedWeek - 1, 'prev')}
-          disabled={!canPrev}
-          aria-label="Previous week"
-          className="w-10 h-10 rounded-lg flex items-center justify-center text-accent-text hover:bg-blue-wash disabled:opacity-30 disabled:hover:bg-transparent active:scale-95 transition-all"
-        >
-          <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setPickerOpen(true)}
-          aria-label="Open week selector"
-          className="flex-1 flex items-center justify-center gap-2 h-10 px-3 rounded-lg hover:bg-blue-wash/70 active:scale-[0.98] transition-all"
-        >
-          <CalendarDays className="w-4 h-4 text-accent-text shrink-0" />
-          <span className="text-[14px] font-bold text-ink whitespace-nowrap">
-            Week {selectedWeek}{' '}
-            <span className="font-medium text-ink-muted">/ {TOTAL_WEEKS}</span>
-          </span>
-          <span className="text-[12px] font-semibold text-accent-text tabular-nums hidden min-[380px]:inline">
-            ({weekObj.dateRange})
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => canNext && animateToWeek(selectedWeek + 1, 'next')}
-          disabled={!canNext}
-          aria-label="Next week"
-          className="w-10 h-10 rounded-lg flex items-center justify-center text-accent-text hover:bg-blue-wash disabled:opacity-30 disabled:hover:bg-transparent active:scale-95 transition-all"
-        >
-          <ChevronRight className="w-5 h-5 stroke-[2.5]" />
-        </button>
-      </div>
-
-      {/* Action Pills Row: Catch-Up Queue & Jump to Current Week */}
+    <div className="space-y-1.5">
+      {/* Compact Action Pills Row: Catch-Up Queue & Jump to Current Week */}
       {(missedDays.length > 0 || isNotCurrentWeek) && (
-        <div className="flex items-center justify-center gap-2 flex-wrap animate-fade-in">
+        <div className="flex items-center justify-center gap-1.5 flex-wrap animate-fade-in">
           {isNotCurrentWeek && (
             <button
               type="button"
               onClick={() => onSelectWeek(currentWeek)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-wash border border-trinity-gold text-[12px] font-bold text-gold-text shadow-xs active:scale-95 transition-transform"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gold-wash border border-trinity-gold text-[11px] font-bold text-gold-text active:scale-95 transition-transform"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3 h-3" />
               This week (Wk {currentWeek})
             </button>
           )}
@@ -458,9 +419,9 @@ export const WeeklyView: React.FC<WeeklyViewProps> = ({
             <button
               type="button"
               onClick={onOpenCatchUp}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card border border-trinity-gold/70 text-[12px] font-bold text-ink hover:bg-gold-wash shadow-xs active:scale-95 transition-all"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-card border border-trinity-gold/70 text-[11px] font-bold text-ink hover:bg-gold-wash active:scale-95 transition-all"
             >
-              <Clock className="w-3.5 h-3.5 text-gold-text" />
+              <Clock className="w-3 h-3 text-gold-text" />
               <span>
                 Catch up ·{' '}
                 <span className="text-gold-text tabular-nums">{missedDays.length}</span>{' '}
@@ -506,6 +467,10 @@ export const WeeklyView: React.FC<WeeklyViewProps> = ({
                 onSetWeekAll={noop}
                 onSetWeekNote={noop}
                 onSetDayNote={noop}
+                onPrevWeek={noop}
+                onNextWeek={noop}
+                canPrev={prevWeekObj.weekNumber > 1}
+                canNext={prevWeekObj.weekNumber < TOTAL_WEEKS}
                 todayIso={todayIso}
               />
             </div>
@@ -524,6 +489,11 @@ export const WeeklyView: React.FC<WeeklyViewProps> = ({
               onSetWeekNote={onSetWeekNote}
               onSetDayNote={onSetDayNote}
               onOpenBook={onOpenBook}
+              onPrevWeek={() => canPrev && animateToWeek(selectedWeek - 1, 'prev')}
+              onNextWeek={() => canNext && animateToWeek(selectedWeek + 1, 'next')}
+              onOpenPicker={() => setPickerOpen(true)}
+              canPrev={canPrev}
+              canNext={canNext}
               highlightDayId={highlightDayId}
               todayIso={todayIso}
             />
@@ -546,6 +516,10 @@ export const WeeklyView: React.FC<WeeklyViewProps> = ({
                 onSetWeekAll={noop}
                 onSetWeekNote={noop}
                 onSetDayNote={noop}
+                onPrevWeek={noop}
+                onNextWeek={noop}
+                canPrev={nextWeekObj.weekNumber > 1}
+                canNext={nextWeekObj.weekNumber < TOTAL_WEEKS}
                 todayIso={todayIso}
               />
             </div>
@@ -554,10 +528,10 @@ export const WeeklyView: React.FC<WeeklyViewProps> = ({
       </div>
 
       {/* Subtle swipe hint */}
-      <p className="text-center text-[11.5px] font-medium text-ink-muted pt-0.5 flex items-center justify-center gap-1.5">
-        <ChevronLeft className="w-3.5 h-3.5 opacity-60" />
-        <span>Swipe or drag between weeks</span>
-        <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+      <p className="text-center text-[10.5px] font-medium text-ink-muted flex items-center justify-center gap-1">
+        <ChevronLeft className="w-3 h-3 opacity-60" />
+        <span>Swipe between weeks · tap Week {selectedWeek} to jump</span>
+        <ChevronRight className="w-3 h-3 opacity-60" />
       </p>
 
       <WeekPickerModal

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trinity-plan-2027-v4';
+const CACHE_NAME = 'trinity-plan-2027-v5';
 const CORE_ASSETS = [
   './',
   './index.html',

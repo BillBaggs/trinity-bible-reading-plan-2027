@@ -113,11 +113,22 @@ html.text-size-large {
   scrollbar-width: none;
 }
 
+/* Only add safe-area insets in installed standalone PWAs; regular mobile browsers
+   already frame the viewport inside the status/navigation bars. */
 .pb-safe {
-  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+  padding-bottom: 0px;
 }
 .pt-safe {
-  padding-top: env(safe-area-inset-top);
+  padding-top: 0px;
+}
+
+@media (display-mode: standalone) {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
 }
 
 @keyframes sheetSlideUp {

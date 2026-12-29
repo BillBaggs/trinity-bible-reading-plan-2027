@@ -71,19 +71,19 @@ export function App() {
   return (
     <div className="min-h-dvh bg-page text-ink flex flex-col overflow-x-clip">
       {/* Compact Branded Top Bar */}
-      <header className="sticky top-0 z-30 bg-header-bg text-white shadow-[0_2px_12px_rgba(18,95,137,0.2)] pt-safe">
-        <div className="max-w-lg mx-auto px-3.5 h-[58px] flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-30 bg-header-bg text-white shadow-[0_2px_10px_rgba(18,95,137,0.18)] pt-safe">
+        <div className="max-w-lg mx-auto px-3 h-[46px] flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => handleJumpToWeek(currentWeek)}
             className="flex items-center gap-2 text-left min-w-0 active:opacity-80 transition-opacity"
           >
-            <TrinityMark className="w-8 h-8" colorClass="bg-white" />
+            <TrinityMark className="w-7 h-7" colorClass="bg-white" />
             <div className="min-w-0">
-              <div className="text-[13.5px] font-black tracking-tight leading-none truncate">
+              <div className="text-[13px] font-black tracking-tight leading-none truncate">
                 Trinity Bible Plan
               </div>
-              <div className="font-serif-italic text-[11px] text-white/85 leading-tight mt-0.5 truncate">
+              <div className="font-serif-italic text-[10.5px] text-white/85 leading-tight mt-0.5 truncate">
                 Church year · 2027 (ESV)
               </div>
             </div>
@@ -94,7 +94,7 @@ export function App() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search readings"
-              className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center active:scale-95 transition-all"
+              className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center active:scale-95 transition-all"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -102,7 +102,7 @@ export function App() {
               type="button"
               onClick={() => setAppearanceOpen(true)}
               aria-label="Display settings"
-              className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center active:scale-95 transition-all"
+              className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center active:scale-95 transition-all"
             >
               <Type className="w-4 h-4" />
             </button>
@@ -113,24 +113,24 @@ export function App() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               aria-label={`Overall progress: ${stats.totalRead} of ${stats.totalChapters} chapters read`}
-              className="flex flex-col items-end px-2 py-1 rounded-lg bg-white/12 hover:bg-white/20 active:scale-95 transition-all"
+              className="flex flex-col items-end px-2 py-0.5 rounded-lg bg-white/12 hover:bg-white/20 active:scale-95 transition-all"
             >
-              <span className="text-[11.5px] font-black leading-none tabular-nums text-trinity-gold">
+              <span className="text-[11px] font-black leading-none tabular-nums text-trinity-gold">
                 {stats.totalPercent < 10 && stats.totalPercent > 0
                   ? `${stats.totalPercent.toFixed(1)}%`
                   : `${Math.round(stats.totalPercent)}%`}
               </span>
-              <span className="text-[9px] font-semibold text-white/80 leading-tight mt-0.5 tabular-nums">
+              <span className="text-[8.5px] font-semibold text-white/80 leading-tight mt-0.5 tabular-nums">
                 {stats.totalRead}/{stats.totalChapters}
               </span>
             </button>
           </div>
         </div>
-        <div className="h-[2.5px] bg-trinity-gold w-full" aria-hidden="true" />
+        <div className="h-[2px] bg-trinity-gold w-full" aria-hidden="true" />
       </header>
 
       {/* Main Scroll Area */}
-      <main className="flex-1 w-full max-w-lg mx-auto px-3.5 pt-4 pb-[92px]">
+      <main className="flex-1 w-full max-w-lg mx-auto px-2.5 pt-2 pb-[64px]">
         {activeTab === 'weekly' && (
           <WeeklyView
             todayIso={todayIso}
@@ -183,7 +183,7 @@ export function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-[76px] inset-x-0 z-40 px-4 flex justify-center pointer-events-none"
+          className="fixed bottom-[60px] inset-x-0 z-40 px-4 flex justify-center pointer-events-none"
         >
           <div className="pointer-events-auto max-w-sm w-full bg-[#1A2630] text-white rounded-xl px-3.5 py-2.5 shadow-xl flex items-center justify-between gap-3 animate-sheet-up border border-white/15">
             <span className="text-[12.5px] font-medium truncate">{undoState.message}</span>

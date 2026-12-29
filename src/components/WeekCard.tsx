@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import {
   Check,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Minus,
   BookOpen,
   ExternalLink,
@@ -35,6 +37,11 @@ interface WeekCardProps {
   onSetWeekNote: (weekNumber: number, patch: Partial<WeekNote>) => void;
   onSetDayNote: (dayId: string, text: string) => void;
   onOpenBook?: (bookId: string) => void;
+  onPrevWeek?: () => void;
+  onNextWeek?: () => void;
+  onOpenPicker?: () => void;
+  canPrev?: boolean;
+  canNext?: boolean;
   highlightDayId?: string | null;
   todayIso?: string;
 }
@@ -51,6 +58,11 @@ const WeekCardInner: React.FC<WeekCardProps> = ({
   onSetWeekNote,
   onSetDayNote,
   onOpenBook,
+  onPrevWeek,
+  onNextWeek,
+  onOpenPicker,
+  canPrev = true,
+  canNext = true,
   highlightDayId = null,
   todayIso = getTodayIso(),
 }) => {
@@ -77,50 +89,78 @@ const WeekCardInner: React.FC<WeekCardProps> = ({
       className="bg-card rounded-2xl shadow-[0_2px_16px_rgba(18,95,137,0.08)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35)] border border-line overflow-hidden"
       aria-label={`Week ${week.weekNumber}, ${week.dateRange}`}
     >
-      {/* PDF-faithful week header bar with thick #125F89 left accent bar */}
-      <header className="bg-week-header border-l-[6px] border-l-trinity-blue px-4 py-3">
-        <div className="flex items-baseline justify-between gap-2 flex-wrap">
-          <div className="flex items-baseline gap-2.5">
-            <h2 className="text-[19px] font-black tracking-tight text-accent-text leading-none">
-              Week {week.weekNumber}
-            </h2>
-            <span className="text-[13px] font-semibold text-ink-soft tabular-nums">
-              {week.dateRange}
-            </span>
-          </div>
-          {week.liturgicalLabel && (
-            <span className="font-serif-italic text-[14px] font-medium text-accent-text leading-tight">
-              {week.liturgicalLabel}
-            </span>
-          )}
-        </div>
-
-        {/* Compact Week Progress Row */}
-        <div className="mt-2.5 flex items-center gap-2.5">
-          <div
-            className="flex-1 h-1.5 rounded-full bg-white/80 dark:bg-black/30 overflow-hidden"
-            role="progressbar"
-            aria-valuenow={weekPct}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={`Week ${week.weekNumber} completion`}
+      {/* Unified PDF-faithful week header bar with built-in prev/next/picker */}
+      <header className="bg-week-header border-l-[5px] border-l-trinity-blue px-1.5 py-2">
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={onPrevWeek}
+            disabled={!canPrev || !onPrevWeek}
+            aria-label="Previous week"
+            className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-accent-text hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-25 active:scale-95 transition-all"
           >
-            <div
-              className={`h-full rounded-full transition-all duration-300 ease-out ${
-                weekComplete ? 'bg-trinity-gold' : 'bg-trinity-blue dark:bg-[#3898c9]'
-              }`}
-              style={{ width: `${weekPct}%` }}
-            />
-          </div>
-          <span className="text-[11px] font-bold tracking-wide text-ink-soft tabular-nums whitespace-nowrap">
-            {weekComplete ? (
-              <span className="text-gold-text flex items-center gap-1">
-                <Check className="w-3.5 h-3.5 stroke-[3]" /> Complete
+            <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenPicker}
+            aria-label={`Week ${week.weekNumber} of 52, tap to jump to another week`}
+            className="flex-1 min-w-0 px-1 py-0.5 rounded-lg hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-[0.99] transition-all text-left"
+          >
+            <div className="flex items-baseline justify-between gap-2 flex-wrap">
+              <div className="flex items-baseline gap-2 min-w-0">
+                <h2 className="text-[17.5px] font-black tracking-tight text-accent-text leading-none whitespace-nowrap">
+                  Week {week.weekNumber}
+                </h2>
+                <span className="text-[12px] font-semibold text-ink-soft tabular-nums whitespace-nowrap">
+                  {week.dateRange}
+                </span>
+              </div>
+              {week.liturgicalLabel && (
+                <span className="font-serif-italic text-[12.5px] font-medium text-accent-text leading-tight truncate">
+                  {week.liturgicalLabel}
+                </span>
+              )}
+            </div>
+
+            <div className="mt-1.5 flex items-center gap-2">
+              <div
+                className="flex-1 h-1.5 rounded-full bg-white/80 dark:bg-black/30 overflow-hidden"
+                role="progressbar"
+                aria-valuenow={weekPct}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label={`Week ${week.weekNumber} completion`}
+              >
+                <div
+                  className={`h-full rounded-full transition-all duration-300 ease-out ${
+                    weekComplete ? 'bg-trinity-gold' : 'bg-trinity-blue dark:bg-[#3898c9]'
+                  }`}
+                  style={{ width: `${weekPct}%` }}
+                />
+              </div>
+              <span className="text-[10.5px] font-bold tracking-wide text-ink-soft tabular-nums whitespace-nowrap">
+                {weekComplete ? (
+                  <span className="text-gold-text flex items-center gap-0.5">
+                    <Check className="w-3 h-3 stroke-[3]" /> Done
+                  </span>
+                ) : (
+                  `${daysDone}/5 · ${weekReadCount}/${weekTotalCount} ch.`
+                )}
               </span>
-            ) : (
-              `${daysDone}/5 days · ${weekReadCount}/${weekTotalCount} ch.`
-            )}
-          </span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={onNextWeek}
+            disabled={!canNext || !onNextWeek}
+            aria-label="Next week"
+            className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-accent-text hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-25 active:scale-95 transition-all"
+          >
+            <ChevronRight className="w-5 h-5 stroke-[2.5]" />
+          </button>
         </div>
       </header>
 
@@ -158,18 +198,18 @@ const WeekCardInner: React.FC<WeekCardProps> = ({
                 />
               )}
 
-              <div className="flex items-start gap-1 px-2 py-2.5 sm:px-3">
-                {/* Daily Checkbox — generous 44px touch target */}
+              <div className="flex items-start gap-0.5 px-1.5 py-1.5 sm:px-2.5">
+                {/* Daily Checkbox — compact outer box with comfortable touch target */}
                 <button
                   type="button"
                   onClick={() => onToggleDay(day)}
                   role="checkbox"
                   aria-checked={allRead ? true : someRead ? 'mixed' : false}
                   aria-label={`${allRead ? 'Unmark' : 'Mark'} all readings for ${formatDayLabel(day.date)} as read`}
-                  className="shrink-0 w-11 h-11 flex items-center justify-center rounded-xl active:scale-95 transition-transform focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-trinity-blue"
+                  className="shrink-0 w-10 h-10 flex items-center justify-center rounded-xl active:scale-95 transition-transform focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-trinity-blue"
                 >
                   <span
-                    className={`w-[24px] h-[24px] rounded-[5px] border-2 flex items-center justify-center transition-all duration-200 ${
+                    className={`w-[22px] h-[22px] rounded-[5px] border-2 flex items-center justify-center transition-all duration-200 ${
                       allRead
                         ? 'bg-chip-done border-chip-done text-white shadow-xs animate-check-pop'
                         : someRead
@@ -177,18 +217,18 @@ const WeekCardInner: React.FC<WeekCardProps> = ({
                           : 'bg-chip-bg border-[#8B959F] dark:border-[#536c82] hover:border-trinity-blue'
                     }`}
                   >
-                    {allRead && <Check className="w-4 h-4 stroke-[3.2]" />}
-                    {someRead && <Minus className="w-4 h-4 stroke-[3]" />}
+                    {allRead && <Check className="w-3.5 h-3.5 stroke-[3.2]" />}
+                    {someRead && <Minus className="w-3.5 h-3.5 stroke-[3]" />}
                   </span>
                 </button>
 
                 {/* Day Content */}
                 <div className="flex-1 min-w-0 pt-0.5 pr-1">
                   {/* Date & Actions Line */}
-                  <div className="flex items-center justify-between gap-2 mb-2">
+                  <div className="flex items-center justify-between gap-2 mb-1">
                     <div className="flex items-center gap-1.5 flex-wrap min-w-0">
                       <span
-                        className={`text-[11px] font-bold uppercase tracking-wider tabular-nums ${
+                        className={`text-[10.5px] font-bold uppercase tracking-wider tabular-nums ${
                           allRead
                             ? 'text-accent-text'
                             : isToday
@@ -199,7 +239,7 @@ const WeekCardInner: React.FC<WeekCardProps> = ({
                         Day {day.dayIndex} · {formatDayLabel(day.date)}
                       </span>
                       {isToday && (
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-extrabold uppercase tracking-wider bg-trinity-gold text-[#1A1D21]">
+                        <span className="inline-flex items-center px-1.5 py-[1px] rounded text-[9px] font-extrabold uppercase tracking-wider bg-trinity-gold text-[#1A1D21]">
                           Today
                         </span>
                       )}
@@ -261,7 +301,7 @@ const WeekCardInner: React.FC<WeekCardProps> = ({
                           role="checkbox"
                           aria-checked={pAllRead ? true : pPartial ? 'mixed' : false}
                           aria-label={`${passage.label} (${pRead} of ${pKeys.length} chapters read)`}
-                          className={`group inline-flex items-center gap-1 min-h-[38px] px-2.5 py-1.5 rounded-lg text-[13.5px] font-semibold leading-none border transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-trinity-blue ${
+                          className={`group inline-flex items-center gap-1 min-h-[34px] px-2.5 py-1 rounded-lg text-[13px] font-semibold leading-none border transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-trinity-blue ${
                             pAllRead
                               ? 'bg-chip-done border-chip-done text-white shadow-[0_1px_4px_rgba(18,95,137,0.28)]'
                               : pPartial
@@ -382,7 +422,7 @@ const WeekCardInner: React.FC<WeekCardProps> = ({
           type="button"
           onClick={() => setNotesOpen((v) => !v)}
           aria-expanded={notesOpen}
-          className="w-full px-4 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors"
+          className="w-full px-3.5 py-2 flex items-center justify-between gap-2 text-left hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors"
         >
           <span className="inline-flex items-center gap-2 text-[12px] font-bold text-ink-soft">
             <NotebookPen className="w-3.5 h-3.5 text-accent-text" />
@@ -438,10 +478,10 @@ const WeekCardInner: React.FC<WeekCardProps> = ({
         )}
       </div>
 
-      {/* Footer: weekend note + Mark Week / Clear Week quick action */}
-      <footer className="bg-card-subtle px-4 py-2.5 border-t border-line flex items-center justify-between gap-2 flex-wrap">
-        <p className="font-serif-italic text-[12px] text-ink-muted">
-          Two days each week for catch-up or deeper study.
+      {/* Footer: compact catch-up note + Mark Week / Clear Week quick action */}
+      <footer className="bg-card-subtle px-3.5 py-2 border-t border-line flex items-center justify-between gap-2">
+        <p className="font-serif-italic text-[11.5px] text-ink-muted truncate">
+          2 catch-up days built in weekly
         </p>
 
         <button

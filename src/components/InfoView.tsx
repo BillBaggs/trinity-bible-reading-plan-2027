@@ -125,10 +125,10 @@ export const InfoView: React.FC<InfoViewProps> = ({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {/* Digital Cover Card matching Page 1 of the PDF */}
       <article className="bg-card rounded-2xl border border-line overflow-hidden shadow-[0_2px_16px_rgba(18,95,137,0.08)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35)]">
-        <header className="bg-trinity-blue dark:bg-[#134663] text-white px-6 py-8 text-center">
+        <header className="bg-trinity-blue dark:bg-[#134663] text-white px-5 py-6 text-center">
           <h2 className="text-[28px] font-black leading-[1.08] tracking-tight">
             The Church Bible
             <br />

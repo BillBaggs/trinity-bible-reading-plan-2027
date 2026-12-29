@@ -128,9 +128,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   const achievedMilestones = stats.milestones.filter((m) => m.achieved).length;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {/* Hero Progress Banner */}
-      <section className="rounded-2xl bg-trinity-blue dark:bg-[#134663] text-white p-5 shadow-[0_6px_24px_rgba(18,95,137,0.22)] dark:shadow-[0_6px_24px_rgba(0,0,0,0.4)] relative overflow-hidden">
+      <section className="rounded-2xl bg-trinity-blue dark:bg-[#134663] text-white p-4 shadow-[0_6px_24px_rgba(18,95,137,0.22)] dark:shadow-[0_6px_24px_rgba(0,0,0,0.4)] relative overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/[0.05] pointer-events-none"

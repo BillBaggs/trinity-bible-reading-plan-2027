@@ -21,7 +21,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onChangeTab, to
       aria-label="Primary navigation"
       className="fixed bottom-0 inset-x-0 z-40 bg-card border-t border-line shadow-[0_-4px_20px_rgba(18,95,137,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.35)] pb-safe"
     >
-      <div className="max-w-lg mx-auto grid grid-cols-3 h-[60px]">
+      <div className="max-w-lg mx-auto grid grid-cols-3 h-[50px]">
         {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
           const active = activeTab === id;
           return (
@@ -36,19 +36,19 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onChangeTab, to
             >
               <span
                 aria-hidden="true"
-                className={`absolute -top-[1px] w-11 h-[3px] rounded-b-full transition-all duration-200 ${
+                className={`absolute -top-[1px] w-10 h-[2.5px] rounded-b-full transition-all duration-200 ${
                   active ? 'bg-trinity-gold opacity-100 scale-x-100' : 'opacity-0 scale-x-50'
                 }`}
               />
               <span className="relative">
-                <Icon className={`w-[22px] h-[22px] ${active ? 'stroke-[2.5]' : 'stroke-[1.9]'}`} />
+                <Icon className={`w-[19px] h-[19px] ${active ? 'stroke-[2.5]' : 'stroke-[1.9]'}`} />
                 {id === 'overview' && Math.round(totalPercent) >= 1 && !active && (
-                  <span className="absolute -top-1 -right-2.5 px-1 rounded-full bg-chip-done text-white text-[8.5px] font-bold leading-[14px] tabular-nums">
+                  <span className="absolute -top-1 -right-2.5 px-1 rounded-full bg-chip-done text-white text-[8px] font-bold leading-[13px] tabular-nums">
                     {Math.round(totalPercent)}%
                   </span>
                 )}
               </span>
-              <span className={`text-[11px] leading-tight ${active ? 'font-bold' : 'font-medium'}`}>
+              <span className={`text-[10px] leading-tight ${active ? 'font-bold' : 'font-medium'}`}>
                 {label}
               </span>
             </button>
