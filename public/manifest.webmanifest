@@ -1,0 +1,31 @@
+{
+  "name": "Trinity Bible Reading Plan 2027",
+  "short_name": "Trinity Plan",
+  "description": "The whole Bible through the church year — Trinity Cambridge Church (Dec 28, 2026 – Dec 24, 2027).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#125F89",
+  "theme_color": "#125F89",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

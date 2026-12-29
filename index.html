@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0"
+    />
+    <meta name="theme-color" content="#125F89" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Trinity Plan" />
+    <meta
+      name="description"
+      content="Trinity Cambridge Church Bible Reading Plan 2027 — The whole Bible through the church year (Dec 28, 2026 – Dec 24, 2027)."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://billbaggs.github.io/trinity-bible-reading-plan-2027/" />
+    <meta property="og:site_name" content="Trinity Cambridge Church" />
+    <meta property="og:title" content="Trinity Bible Reading Plan 2027" />
+    <meta
+      property="og:description"
+      content="The whole Bible through the church year — 52 weeks, 5 readings per week, with ESV links, progress tracking, and offline support."
+    />
+    <meta property="og:image" content="https://billbaggs.github.io/trinity-bible-reading-plan-2027/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Trinity Cambridge Church — The Church Bible Reading Plan 2027" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Trinity Bible Reading Plan 2027" />
+    <meta
+      name="twitter:description"
+      content="The whole Bible through the church year (Dec 28, 2026 – Dec 24, 2027)."
+    />
+    <meta name="twitter:image" content="https://billbaggs.github.io/trinity-bible-reading-plan-2027/og-image.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('trinity-bible-plan-2027:v2');
+          if (!raw) return;
+          var s = JSON.parse(raw).settings;
+          if (!s) return;
+          var dark =
+            s.theme === 'dark' ||
+            (s.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) {
+            document.documentElement.classList.add('dark');
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#0E2433');
+          }
+          if (s.textSize === 'large') {
+            document.documentElement.classList.add('text-size-large');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>Trinity Bible Reading Plan 2027</title>
+  </head>
+  <body class="bg-page text-ink antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
