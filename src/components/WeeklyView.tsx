@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { flushSync } from 'react-dom';
-import { ChevronLeft, ChevronRight, RotateCcw, Clock } from 'lucide-react';
+import { ChevronLeft, ChevronRight, RotateCcw, Clock, Download, X } from 'lucide-react';
 import { READING_PLAN, ReadingDay, ReadingPassage, ReadingWeek, TOTAL_WEEKS } from '../data/readingPlan';
 import { MissedDayItem, WeekNote } from '../hooks/useReadingProgress';
 import { WeekCard } from './WeekCard';
@@ -35,6 +35,10 @@ interface WeeklyViewProps {
   onSetDayNote: (dayId: string, text: string) => void;
   onOpenBook: (bookId: string) => void;
   onOpenCatchUp: () => void;
+  showInstallBanner?: boolean;
+  canNativeInstall?: boolean;
+  onInstallClick?: () => void;
+  onDismissInstall?: () => void;
 }
 
 const PANE_GAP_PX = 16;
@@ -70,6 +74,10 @@ export const WeeklyView: React.FC<WeeklyViewProps> = ({
   onSetDayNote,
   onOpenBook,
   onOpenCatchUp,
+  showInstallBanner = false,
+  canNativeInstall = false,
+  onInstallClick,
+  onDismissInstall,
 }) => {
   const [pickerOpen, setPickerOpen] = useState(false);
 
@@ -533,6 +541,49 @@ export const WeeklyView: React.FC<WeeklyViewProps> = ({
         <span>Swipe between weeks · tap Week {selectedWeek} to jump</span>
         <ChevronRight className="w-3 h-3 opacity-60" />
       </p>
+
+      {/* Obvious, compact dismissible Download / Save Offline card */}
+      {showInstallBanner && onInstallClick && (
+        <div className="bg-blue-wash border border-trinity-blue/25 rounded-xl px-3 py-2 flex items-center justify-between gap-2 shadow-[0_1px_6px_rgba(18,95,137,0.06)]">
+          <button
+            type="button"
+            onClick={onInstallClick}
+            className="flex-1 min-w-0 flex items-center gap-2 text-left active:opacity-80 transition-opacity"
+          >
+            <span className="w-7 h-7 rounded-lg bg-chip-done text-white flex items-center justify-center shrink-0">
+              <Download className="w-3.5 h-3.5" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[12px] font-extrabold text-accent-text leading-tight truncate">
+                Save to phone for offline use
+              </span>
+              <span className="block text-[10.5px] font-medium text-ink-muted leading-tight truncate">
+                {canNativeInstall ? '1-tap install · no app store' : 'Add to home screen in 10 sec'}
+              </span>
+            </span>
+          </button>
+
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={onInstallClick}
+              className="px-2.5 py-1.5 rounded-lg bg-chip-done text-white text-[11.5px] font-bold active:scale-95 transition-transform whitespace-nowrap"
+            >
+              {canNativeInstall ? 'Install' : 'Save'}
+            </button>
+            {onDismissInstall && (
+              <button
+                type="button"
+                onClick={onDismissInstall}
+                aria-label="Dismiss save offline prompt"
+                className="w-6 h-6 rounded-md text-ink-muted hover:text-ink hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       <WeekPickerModal
         isOpen={pickerOpen}

@@ -2,6 +2,7 @@ import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { RotateCcw, X, Search, Type } from 'lucide-react';
 import { useReadingProgress } from './hooks/useReadingProgress';
 import { useTodayIso } from './hooks/useTodayIso';
+import { useInstallPrompt } from './hooks/useInstallPrompt';
 import { getCurrentWeekNumber } from './utils/dateUtils';
 import { TrinityMark } from './components/TrinityLogo';
 import { WeeklyView } from './components/WeeklyView';
@@ -12,6 +13,7 @@ import { BookDetailModal } from './components/BookDetailModal';
 import { SearchModal } from './components/SearchModal';
 import { AppearanceModal } from './components/AppearanceModal';
 import { CatchUpModal } from './components/CatchUpModal';
+import { InstallModal } from './components/InstallModal';
 
 export function App() {
   const todayIso = useTodayIso();
@@ -34,6 +36,20 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [appearanceOpen, setAppearanceOpen] = useState(false);
   const [catchUpOpen, setCatchUpOpen] = useState(false);
+  const [installOpen, setInstallOpen] = useState(false);
+
+  const install = useInstallPrompt();
+
+  const handleInstallAction = useCallback(async () => {
+    if (install.canNativePrompt) {
+      const outcome = await install.triggerNativeInstall();
+      if (outcome === 'unavailable') {
+        setInstallOpen(true);
+      }
+      return;
+    }
+    setInstallOpen(true);
+  }, [install]);
 
   const {
     readChapters,
@@ -152,6 +168,10 @@ export function App() {
             onSetDayNote={setDayNote}
             onOpenBook={(bookId) => setSelectedBookId(bookId)}
             onOpenCatchUp={() => setCatchUpOpen(true)}
+            showInstallBanner={!install.isInstalled && !install.bannerDismissed}
+            canNativeInstall={install.canNativePrompt}
+            onInstallClick={handleInstallAction}
+            onDismissInstall={install.dismissBanner}
           />
         )}
 
@@ -170,6 +190,11 @@ export function App() {
             notesCount={stats.notesCount}
             readChapters={readChapters}
             settings={settings}
+            isInstalled={install.isInstalled}
+            offlineReady={install.offlineReady}
+            canNativeInstall={install.canNativePrompt}
+            onInstallClick={handleInstallAction}
+            onShowInstallSteps={() => setInstallOpen(true)}
             onUpdateSettings={updateSettings}
             onExportJson={exportJson}
             onImportJson={importJson}
@@ -241,6 +266,17 @@ export function App() {
         onToggleDay={toggleDay}
         onTogglePassage={togglePassage}
         onJumpToWeek={handleJumpToWeek}
+      />
+
+      <InstallModal
+        isOpen={installOpen}
+        onClose={() => setInstallOpen(false)}
+        platform={install.platform}
+        isInAppBrowser={install.isInAppBrowser}
+        isInstalled={install.isInstalled}
+        canNativePrompt={install.canNativePrompt}
+        offlineReady={install.offlineReady}
+        onNativeInstall={install.triggerNativeInstall}
       />
 
       {/* Bottom Tab Bar */}

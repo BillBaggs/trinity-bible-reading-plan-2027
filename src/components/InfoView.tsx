@@ -12,6 +12,8 @@ import {
   Moon,
   Monitor,
   FileText,
+  WifiOff,
+  HelpCircle,
 } from 'lucide-react';
 import { TrinityLogoFull } from './TrinityLogo';
 import { AppSettings, ThemeMode } from '../hooks/useReadingProgress';
@@ -23,6 +25,11 @@ interface InfoViewProps {
   notesCount: number;
   readChapters: Set<string>;
   settings: AppSettings;
+  isInstalled: boolean;
+  offlineReady: boolean;
+  canNativeInstall: boolean;
+  onInstallClick: () => void;
+  onShowInstallSteps: () => void;
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
   onExportJson: () => string;
   onImportJson: (raw: string) => { ok: boolean; count?: number; notesCount?: number; error?: string };
@@ -44,6 +51,11 @@ export const InfoView: React.FC<InfoViewProps> = ({
   notesCount,
   readChapters,
   settings,
+  isInstalled,
+  offlineReady,
+  canNativeInstall,
+  onInstallClick,
+  onShowInstallSteps,
   onUpdateSettings,
   onExportJson,
   onImportJson,
@@ -195,6 +207,55 @@ export const InfoView: React.FC<InfoViewProps> = ({
         </div>
       </article>
 
+      {/* Prominent Save / Download Offline Card right at top of Plan Info */}
+      <section className="bg-blue-wash rounded-2xl border border-trinity-blue/30 p-4 space-y-3 shadow-[0_2px_10px_rgba(18,95,137,0.08)]">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-xl bg-chip-done text-white flex items-center justify-center shrink-0">
+            {isInstalled ? <CheckCircle2 className="w-5 h-5" /> : <Smartphone className="w-5 h-5" />}
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h3 className="text-[14.5px] font-black text-accent-text leading-tight">
+                {isInstalled ? 'Saved to Your Phone' : 'Save App for Offline Use'}
+              </h3>
+              {offlineReady && (
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-card border border-trinity-blue/25 text-[10px] font-bold text-accent-text">
+                  <WifiOff className="w-2.5 h-2.5" /> Offline ready
+                </span>
+              )}
+            </div>
+            <p className="text-[12.5px] text-ink-soft leading-snug mt-1">
+              {isInstalled
+                ? 'Installed on your home screen. All 52 weeks, fonts, and your progress stay saved offline.'
+                : 'Add Trinity Bible Plan right to your Home Screen — opens full-screen, works offline, no app store required.'}
+            </p>
+          </div>
+        </div>
+
+        {!isInstalled && (
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={onInstallClick}
+              className="flex-1 h-10 rounded-xl bg-chip-done text-white text-[13px] font-bold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
+            >
+              <Download className="w-4 h-4" />
+              {canNativeInstall ? 'Install App (1 Tap)' : 'Save to Home Screen'}
+            </button>
+            {canNativeInstall && (
+              <button
+                type="button"
+                onClick={onShowInstallSteps}
+                aria-label="Show manual install instructions"
+                className="h-10 px-3 rounded-xl border border-line-strong bg-card text-ink-soft hover:text-accent-text flex items-center justify-center"
+              >
+                <HelpCircle className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        )}
+      </section>
+
       {/* Display Settings (Theme & Text Size) */}
       <section className="bg-card rounded-2xl border border-line p-4 space-y-3.5 shadow-[0_1px_6px_rgba(18,95,137,0.05)]">
         <h3 className="text-[14px] font-black text-accent-text tracking-tight flex items-center gap-2">
@@ -319,21 +380,6 @@ export const InfoView: React.FC<InfoViewProps> = ({
           <CalendarPlus className="w-4 h-4" />
           Download Calendar File (.ics)
         </button>
-      </section>
-
-      {/* Install to Home Screen Tip */}
-      <section className="bg-blue-wash rounded-2xl border border-trinity-blue/25 p-4 flex items-start gap-3">
-        <div className="w-10 h-10 rounded-xl bg-trinity-blue text-white flex items-center justify-center shrink-0">
-          <Smartphone className="w-5 h-5" />
-        </div>
-        <div className="text-[13px] leading-relaxed text-ink-soft">
-          <h3 className="font-extrabold text-accent-text mb-0.5">Save to your home screen</h3>
-          <p>
-            For an app-like offline experience, tap <strong>Share → Add to Home Screen</strong> on
-            iPhone Safari, or <strong>Menu → Add to Home screen</strong> on Android Chrome. Fonts and
-            readings are bundled for offline use.
-          </p>
-        </div>
       </section>
 
       {/* Backup & Data Management */}
